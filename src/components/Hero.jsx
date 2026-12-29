@@ -175,11 +175,19 @@ const Hero = () => {
             </div>
             {/* AI Icon Badge */}
             <div
-              className="absolute top-1/2 -left-3 sm:-left-7 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-indigo-600 via-primary to-[#26d0ce] rounded-2xl shadow-lg border border-white/40 flex items-center justify-center text-white animate-[float_4.8s_ease-in-out_0.4s_infinite]"
+              className="absolute top-1/2 -left-3 sm:-left-7 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-darklight rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 flex items-center justify-center p-1.5 sm:p-2 animate-[float_4.8s_ease-in-out_0.4s_infinite]"
               title="AI Integrations (OpenAI & Gemini)"
             >
-              <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+              <svg className="w-full h-full" viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <linearGradient id="aiChipGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#2F73F2" />
+                    <stop offset="100%" stopColor="#26d0ce" />
+                  </linearGradient>
+                </defs>
+                <rect x="6" y="6" width="12" height="12" rx="3" stroke="url(#aiChipGrad)" strokeWidth="1.8" />
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="url(#aiChipGrad)" strokeWidth="1.8" strokeLinecap="round" />
+                <text x="12" y="14.2" textAnchor="middle" fill="url(#aiChipGrad)" fontSize="6.5" fontWeight="800" fontFamily="Inter, sans-serif">AI</text>
               </svg>
             </div>
           </div>
