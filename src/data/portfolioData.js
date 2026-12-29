@@ -26,7 +26,7 @@ export const portfolioData = {
     location: "Pune, India",
     birthDate: "8 June 1994",
     socials: {
-      linkedin: "https://www.linkedin.com/in/vishal-khachanne-4a7703194",
+      linkedin: "https://www.linkedin.com/in/vishalkhachanne1?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       github: "https://github.com/vishalkhachane?tab=repositories",
       whatsapp: "https://wa.me/919975426190"
     },
