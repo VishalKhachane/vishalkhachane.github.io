@@ -1,8 +1,49 @@
+import { useState, useEffect } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { downloadVCard } from '../utils/vcard';
 import resumePdf from '../assets/Vishal_Khachane_Resume.pdf';
 
+const TYPED_ROLES = [
+  'Full Stack .NET Developer',
+  'AI Integration Engineer',
+  'ASP.NET Core & React Architect',
+  'Cloud & Microservices Developer',
+];
+
 const Hero = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(TYPED_ROLES[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = TYPED_ROLES[roleIndex];
+
+    const timeout = setTimeout(
+      () => {
+        if (!isDeleting) {
+          if (charIndex < currentRole.length) {
+            setCharIndex((prev) => prev + 1);
+          } else {
+            setIsDeleting(true);
+          }
+        } else if (charIndex > 0) {
+          setCharIndex((prev) => prev - 1);
+        } else {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % TYPED_ROLES.length);
+        }
+      },
+      !isDeleting && charIndex === currentRole.length
+        ? 1800
+        : isDeleting
+        ? 40
+        : 70
+    );
+
+    return () => clearTimeout(timeout);
+  }, [charIndex, isDeleting, roleIndex]);
+
+  const typedText = TYPED_ROLES[roleIndex].slice(0, charIndex);
   return (
     <section
       id="home"
@@ -33,13 +74,15 @@ const Hero = () => {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#26d0ce] to-[#1a2980] animate-text-gradient">
               Vishal Khachane
             </span>
-            <br />
-            Full Stack{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-[#26d0ce]">
-              .NET
-            </span>{' '}
-            Developer
           </h1>
+
+          {/* Typewriter Role Line (fixed min-height prevents layout jump) */}
+          <div className="min-h-[2rem] sm:min-h-[2.5rem] flex items-center justify-center lg:justify-start">
+            <p className="text-lg sm:text-2xl md:text-[1.65rem] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-[#26d0ce]">
+              {typedText}
+              <span className="inline-block w-[2px] h-5 sm:h-6 bg-primary ml-1 align-middle animate-pulse" />
+            </p>
+          </div>
 
           <p className="text-slate-700 dark:text-slate-200 text-base sm:text-lg md:text-xl font-medium max-w-xl leading-relaxed">
             {portfolioData.personalInfo.heroDescription}
@@ -129,6 +172,15 @@ const Hero = () => {
             </div>
             <div className="absolute -bottom-2 right-2 sm:right-4 w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-darklight rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 flex items-center justify-center p-2 animate-[float_5.5s_ease-in-out_0.8s_infinite]">
               <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="SQL Server" className="w-full h-full object-contain" />
+            </div>
+            {/* AI Icon Badge */}
+            <div
+              className="absolute top-1/2 -left-3 sm:-left-7 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-indigo-600 via-primary to-[#26d0ce] rounded-2xl shadow-lg border border-white/40 flex items-center justify-center text-white animate-[float_4.8s_ease-in-out_0.4s_infinite]"
+              title="AI Integrations (OpenAI & Gemini)"
+            >
+              <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+              </svg>
             </div>
           </div>
         </div>
