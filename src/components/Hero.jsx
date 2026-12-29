@@ -47,7 +47,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative pt-24 pb-10 md:pt-36 md:pb-20 bg-gradient-to-b from-slate-50 via-white to-white dark:from-darklight dark:via-darkmode dark:to-darkmode transition-colors duration-300 overflow-hidden"
+      className="relative pt-20 pb-8 md:pt-24 md:pb-12 bg-gradient-to-b from-slate-50 via-white to-white dark:from-darklight dark:via-darkmode dark:to-darkmode transition-colors duration-300 overflow-hidden"
     >
       {/* Subtle engineering grid background */}
       <div
@@ -61,7 +61,7 @@ const Hero = () => {
 
       <div className="container mx-auto max-w-6xl px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
         {/* Text Content */}
-        <div className="lg:col-span-7 min-w-0 w-full space-y-5 sm:space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
+        <div className="lg:col-span-7 min-w-0 w-full space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
           <div className="inline-flex flex-wrap justify-center gap-2 items-center bg-emerald-50 dark:bg-emerald-950/50 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-emerald-200 dark:border-emerald-700/60 shadow-sm max-w-full">
             <span className="w-2.5 h-2.5 rounded-full bg-success shadow-[0_0_8px_rgba(60,210,120,0.7)] animate-pulse shrink-0" />
             <span className="font-bold text-emerald-900 dark:text-emerald-200 text-[11px] sm:text-sm tracking-wide uppercase">

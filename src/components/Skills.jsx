@@ -16,7 +16,7 @@ const Skills = () => {
     <section id="skills" className="section-padding bg-white dark:bg-darklight">
       <div className="container mx-auto max-w-6xl px-4">
 
-        <div className="text-center mb-14">
+        <div className="text-center mb-8 md:mb-10">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-wider uppercase mb-3">
             Tech Stack
           </span>

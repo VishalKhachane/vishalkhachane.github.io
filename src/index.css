@@ -21,7 +21,7 @@ body {
 
 @layer base {
   section {
-    @apply py-10 md:py-16;
+    @apply py-7 md:py-10;
   }
 }
 

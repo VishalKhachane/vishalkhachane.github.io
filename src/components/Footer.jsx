@@ -29,8 +29,8 @@ const Footer = () => {
       <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 bg-primary/15 rounded-full blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 left-0 w-80 h-80 bg-[#26d0ce]/10 rounded-full blur-3xl" />
 
-      <div className="container mx-auto max-w-6xl px-4 pt-12 pb-24 lg:pb-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <div className="container mx-auto max-w-6xl px-4 pt-10 pb-20 lg:pb-6 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
 
           {/* Brand & Summary */}
           <div className="md:col-span-5 min-w-0 w-full space-y-4">

@@ -7,7 +7,7 @@ const Experience = () => {
     <section id="experience" className="section-padding bg-section dark:bg-darkmode">
       <div className="container mx-auto max-w-5xl px-4">
 
-        <div className="text-center mb-14">
+        <div className="text-center mb-8 md:mb-10">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-wider uppercase mb-3">
             Career Path
           </span>
@@ -23,11 +23,11 @@ const Experience = () => {
           </p>
         </div>
 
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-10">
 
           {/* Work Experience Timeline */}
           <div>
-            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-8 flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
+            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-5 flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
               <span className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -36,7 +36,7 @@ const Experience = () => {
               Work Experience
             </h3>
 
-            <div className="relative pl-5 sm:pl-8 border-l-2 border-primary/25 space-y-6 sm:space-y-8">
+            <div className="relative pl-5 sm:pl-8 border-l-2 border-primary/25 space-y-5">
               {experience.map((exp, idx) => {
                 const isCurrent = exp.period.toLowerCase().includes('present');
                 return (
@@ -87,7 +87,7 @@ const Experience = () => {
 
           {/* Education */}
           <div>
-            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-8 flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
+            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-5 flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
               <span className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -125,7 +125,7 @@ const Experience = () => {
             </div>
 
             {/* CTA Banner */}
-            <div className="mt-14 bg-gradient-to-r from-[#081738] via-[#102D47] to-primary rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="mt-8 md:mt-10 bg-gradient-to-r from-[#081738] via-[#102D47] to-primary rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="text-center md:text-left">
                 <h4 className="text-2xl sm:text-3xl font-extrabold mb-2">
                   Ready to build something amazing?
