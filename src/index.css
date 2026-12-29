@@ -4,16 +4,24 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
-  @apply overflow-x-hidden bg-section dark:bg-darkmode text-midnight_text dark:text-white font-sans;
+  @apply bg-section dark:bg-darkmode text-midnight_text dark:text-white font-sans;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @layer base {
   section {
-    @apply py-16;
+    @apply py-10 md:py-16;
   }
 }
 
@@ -54,5 +62,23 @@ body {
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+@keyframes splash-progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.animate-splash-progress {
+  animation: splash-progress 0.65s ease-out forwards;
 }

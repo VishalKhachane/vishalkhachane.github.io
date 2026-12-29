@@ -6,7 +6,7 @@ const FloatingShare = () => {
 
   return (
     <>
-      <div className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-40">
+      <div className="fixed bottom-20 right-4 lg:bottom-10 lg:right-10 z-30">
         <button 
           onClick={() => setIsModalOpen(true)}
           className="relative group flex items-center justify-center w-14 h-14 bg-gradient-to-br from-primary to-blue-600 text-white rounded-full shadow-[0_4px_20px_rgba(47,115,242,0.6)] hover:shadow-[0_8px_30px_rgba(47,115,242,0.8)] hover:-translate-y-1 transition-all duration-300"

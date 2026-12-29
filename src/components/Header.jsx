@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import Logo from './Logo';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 
 const Header = () => {
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [theme, setTheme] = useState('light');
+  const { isInstalled, installApp, installNotice, clearNotice } = usePwaInstall();
 
   const navLinks = [
     { name: 'Home', href: '#home' },
@@ -18,6 +21,9 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => {
       setSticky(window.scrollY >= 80);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      setScrollProgress(progress);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -34,14 +40,23 @@ const Header = () => {
   };
 
   return (
-    <header
-      className={`fixed h-24 top-0 py-1 z-50 w-full transition-all ${
-        sticky
-          ? 'shadow-lg bg-white dark:shadow-dark-md dark:bg-darklight'
-          : 'shadow-none bg-transparent'
-      }`}
-    >
-      <div className="container mx-auto max-w-6xl flex items-center justify-between p-6">
+    <>
+      {/* Top Scroll Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
+        <div
+          className="h-full bg-gradient-to-r from-primary via-[#26d0ce] to-indigo-500 transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
+      <header
+        className={`fixed h-16 md:h-20 top-0 z-40 w-full transition-all duration-300 backdrop-blur-md border-b ${
+          sticky
+            ? 'shadow-md bg-white/95 dark:bg-darklight/95 border-slate-200/80 dark:border-slate-800/80'
+            : 'bg-white/90 dark:bg-darkmode/90 border-slate-200/50 dark:border-slate-800/50'
+        }`}
+      >
+      <div className="container mx-auto max-w-6xl h-full flex items-center justify-between px-4 sm:px-6">
         <a href="#home">
           <Logo />
         </a>
@@ -60,7 +75,22 @@ const Header = () => {
           ))}
         </nav>
         
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
+          {!isInstalled && (
+            <button
+              type="button"
+              onClick={installApp}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-primary to-[#26d0ce] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg hover:opacity-95 active:scale-95 transition-all"
+              title="Install Portfolio App"
+            >
+              <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Install</span>
+              <span className="hidden sm:inline">App</span>
+            </button>
+          )}
+
           <button
             aria-label="Toggle theme"
             onClick={toggleTheme}
@@ -89,39 +119,83 @@ const Header = () => {
           </button>
         </div>
       </div>
-      
-      {/* Mobile Menu Backdrop */}
-      <div 
-        className={`lg:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40 transition-opacity duration-300 ${navbarOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
-        onClick={() => setNavbarOpen(false)}
-      ></div>
-
-      {/* Mobile Menu Drawer */}
-      <div
-        className={`lg:hidden fixed top-0 right-0 h-full w-[280px] bg-white dark:bg-darkmode shadow-2xl z-50 transition-transform duration-300 transform ${
-          navbarOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        <div className="flex justify-end p-6 pb-2">
-          <button onClick={() => setNavbarOpen(false)} className="text-midnight_text dark:text-white p-2 hover:text-primary transition-colors">
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-        </div>
-        <nav className="flex flex-col p-6 space-y-6">
-          {navLinks.map((item, index) => (
-            <a
-              key={index}
-              href={item.href}
-              className="font-bold text-lg text-midnight_text dark:text-white hover:text-primary transition-colors border-b border-gray-100 dark:border-gray-800 pb-2"
-              onClick={() => setNavbarOpen(false)}
-            >
-              {item.name}
-            </a>
-          ))}
-
-        </nav>
-      </div>
     </header>
+
+    {/* Mobile Menu Backdrop (outside header so backdrop-blur doesn't clip fixed drawer) */}
+    <div
+      className={`lg:hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 transition-opacity duration-300 ${
+        navbarOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+      }`}
+      onClick={() => setNavbarOpen(false)}
+    />
+
+    {/* Solid Opaque Mobile Menu Drawer */}
+    <aside
+      className={`lg:hidden fixed top-0 right-0 h-screen w-[290px] max-w-[85vw] bg-white dark:bg-[#081738] text-slate-900 dark:text-white shadow-2xl border-l border-slate-200 dark:border-slate-700 z-50 transition-all duration-300 ease-out transform flex flex-col ${
+        navbarOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
+      }`}
+      aria-label="Mobile Navigation"
+    >
+      <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#081738]">
+        <Logo />
+        <button
+          onClick={() => setNavbarOpen(false)}
+          className="text-slate-700 dark:text-white p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary transition-colors"
+          aria-label="Close mobile menu"
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav className="flex-1 overflow-y-auto flex flex-col p-6 space-y-2 bg-white dark:bg-[#081738]">
+        {navLinks.map((item, index) => (
+          <a
+            key={index}
+            href={item.href}
+            className="font-bold text-base text-slate-900 dark:text-white hover:text-primary dark:hover:text-[#26d0ce] hover:bg-slate-50 dark:hover:bg-slate-800/70 px-4 py-3 rounded-xl transition-all flex items-center justify-between"
+            onClick={() => setNavbarOpen(false)}
+          >
+            <span>{item.name}</span>
+            <span className="text-primary text-sm">›</span>
+          </a>
+        ))}
+
+        {!isInstalled && (
+          <div className="pt-4">
+            <button
+              type="button"
+              onClick={() => {
+                setNavbarOpen(false);
+                installApp();
+              }}
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#26d0ce] text-white font-bold text-base shadow-md hover:opacity-95 transition flex items-center justify-center gap-2"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Install App
+            </button>
+          </div>
+        )}
+      </nav>
+    </aside>
+
+    {installNotice && (
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[90%] bg-midnight_text dark:bg-darklight text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center justify-between gap-3 text-sm font-medium">
+        <span>{installNotice}</span>
+        <button
+          type="button"
+          onClick={clearNotice}
+          className="text-white/70 hover:text-white shrink-0 font-bold"
+          aria-label="Close notice"
+        >
+          ✕
+        </button>
+      </div>
+    )}
+    </>
   );
 };
 
